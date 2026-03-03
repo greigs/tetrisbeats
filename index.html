@@ -41,9 +41,38 @@
   }
   #controls .btn:hover { background: rgba(255,255,255,0.2); }
   #bpmValue { min-width: 42px; text-align: center; font-variant-numeric: tabular-nums; font-size: 13px; }
+  #micStatus { min-width: 64px; font-size: 12px; opacity: 0.85; }
+  #levelMeter {
+    width: 96px;
+    height: 10px;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 3px;
+    background: rgba(255,255,255,0.06);
+    overflow: hidden;
+  }
+  #levelFill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #00e640 0%, #ffe600 70%, #ff3b3b 100%);
+    transition: width 0.05s linear;
+  }
+  #levelThreshold {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    left: 40%;
+    background: rgba(255,255,255,0.95);
+    opacity: 0.9;
+  }
   #preview {
     position: fixed;
-    top: 12px;
+    top: auto;
+    bottom: 12px;
     right: 12px;
     z-index: 100;
     border: 1px solid rgba(255,255,255,0.2);
@@ -73,8 +102,14 @@
   <label>Colors</label>
   <input type="range" id="colorSlider" min="2" max="512" value="32">
   <span id="colorValue">32</span>
+  <label>Sens</label>
+  <input type="range" id="sensSlider" min="20" max="100" value="55">
+  <span id="sensValue">55</span>
   <button class="btn" id="loadBtn">Load Image</button>
   <input type="file" id="fileInput" accept="image/png,image/jpeg,image/gif,image/webp">
+  <button class="btn" id="micBtn">Mic Sync</button>
+  <span id="micStatus">Mic: Off</span>
+  <div id="levelMeter"><div id="levelFill"></div><div id="levelThreshold"></div></div>
   <button class="btn" id="startBtn">Start</button>
 </div>
 <canvas id="preview" width="0" height="0"></canvas>
