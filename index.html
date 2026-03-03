@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tetris Beats</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a0a;
+    overflow: hidden;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: #fff;
+  }
+  #controls {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 100;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    background: rgba(0,0,0,0.7);
+    padding: 8px 14px;
+    border-radius: 8px;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  #controls label { font-size: 13px; opacity: 0.85; }
+  #controls input[type="range"] { width: 100px; accent-color: #00e5ff; }
+  #controls input[type="file"] { display: none; }
+  #controls .btn {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background 0.2s;
+  }
+  #controls .btn:hover { background: rgba(255,255,255,0.2); }
+  #bpmValue { min-width: 42px; text-align: center; font-variant-numeric: tabular-nums; font-size: 13px; }
+  #preview {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 100;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 4px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    background: rgba(0,0,0,0.5);
+    display: none;
+  }
+  #preview.visible { display: block; }
+  canvas#game {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+  }
+</style>
+</head>
+<body>
+<div id="controls">
+  <label>BPM</label>
+  <input type="range" id="bpmSlider" min="30" max="600" value="180">
+  <span id="bpmValue">180</span>
+  <label>Size</label>
+  <input type="range" id="sizeSlider" min="3" max="40" value="15">
+  <span id="sizeValue">15</span>
+  <label>Colors</label>
+  <input type="range" id="colorSlider" min="2" max="512" value="32">
+  <span id="colorValue">32</span>
+  <button class="btn" id="loadBtn">Load Image</button>
+  <input type="file" id="fileInput" accept="image/png,image/jpeg,image/gif,image/webp">
+  <button class="btn" id="startBtn">Start</button>
+</div>
+<canvas id="preview" width="0" height="0"></canvas>
+<canvas id="game"></canvas>
+<script src="tetrisbeats.js"></script>
+</body>
+</html>
